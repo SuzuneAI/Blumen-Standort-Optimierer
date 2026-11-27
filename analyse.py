@@ -1,5 +1,3 @@
-# Nya! Diese Datei ist für die Bildanalyse, nya!
-
 import cv2
 
 # TODO: Bild laden und analysieren, nya!
@@ -8,4 +6,15 @@ import cv2
 
 # Nya! Das ist noch nicht fertig, nya!
 print("Analyse läuft... nya!")
-# TODO: Bild laden und analysieren, nya!
+
+# Bild laden
+img = cv2.imread('garten.jpg')
+
+if img is None:
+    print("Fehler: Bild konnte nicht geladen werden!")
+else:
+    print("Bild erfolgreich geladen!")
+
+# TODO: Bildanalyse hier einfügen
+
+
