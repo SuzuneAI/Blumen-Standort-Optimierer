@@ -1,0 +1,6 @@
+Lavendel: Licht=Viel, Boden=Trocken, Wasser=Wenig
+Rosen: Licht=Viel, Boden=Humos, Wasser=Mittel
+Sonnenblumen: Licht=Sehr Viel, Boden=Normal, Wasser=Viel
+Gänseblümchen: Licht=Mittel, Boden=Normal, Wasser=Wenig
+Vergissmeinnicht: Licht=Halbschatten, Boden=Feucht, Wasser=Viel
+Licht=Mittel, Boden=Feucht, Wasser=Viel
