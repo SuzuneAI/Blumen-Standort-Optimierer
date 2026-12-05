@@ -1,28 +1,29 @@
 import cv2
+import numpy as np
 
-def farberkennung(bildpfad):
-    bild = cv2.imread(bildpfad)
-    if bild is None:
-        print("Fehler: Bild konnte nicht geladen werden.")
-        return
+# Laden Sie ein Bild
+img = cv2.imread('garten.jpg')
 
-    # Konvertiere das Bild von BGR zu HSV
-    hsv = cv2.cvtColor(bild, cv2.COLOR_BGR2HSV)
+# Wenn das Bild nicht geladen werden konnte, beende das Programm
+if img is None:
+    print("Fehler: Bild konnte nicht geladen werden!")
+    exit()
 
-    # Definiere den unteren und oberen Schwellwert für den Farbbereich (z.B. Grün)
-    unterer_schwellwert = (35, 50, 50)
-    oberer_schwellwert = (85, 255, 255)
+# Konvertieren Sie in den HSV-Farbraum
+img_hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
 
-    # Erstelle eine Maske, die nur Pixel innerhalb des Farbbereichs anzeigt
-    maske = cv2.inRange(hsv, unterer_schwellwert, oberer_schwellwert)
+# Definieren Sie den unteren und oberen Schwellenwert für die Farbe Lila
+lower_purple = np.array([120, 50, 50])
+upper_purple = np.array([180, 255, 255])
 
-    # Wende die Maske auf das Originalbild an
-    ergebnis = cv2.bitwise_and(bild, bild, mask=maske)
+# Erstellen Sie eine Maske
+mask = cv2.inRange(img_hsv, lower_purple, upper_purple)
 
-    # Zeige das Ergebnis an
-    cv2.imshow("Farberkennung", ergebnis)
-    cv2.waitKey(0)
-    cv2.destroyAllWindows()
+# Führen Sie eine bitweise UND-Operation mit dem Originalbild und der Maske durch
+res = cv2.bitwise_and(img, img, mask=mask)
 
-# Beispielaufruf
-farberkennung("testbild.jpg")
+# Anzeigen des Ergebnisses
+cv2.imshow('Lila Blumen', res)
+
+cv2.waitKey(0)
+cv2.destroyAllWindows()
